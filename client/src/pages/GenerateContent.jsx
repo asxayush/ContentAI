@@ -8,14 +8,22 @@ import React, { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
 const tools = [
-  { title: "Blog Generator", id: FileText, type: "BLOG" },
-  { title: "YT DESCRIPTION", id: Play, type: "YT_DESCRIPTION" },
-  { title: "Social Captions", id: Film, type: "SOCIAL_CAPTION" }
+  { title: "Blog Generator", icon: FileText, id: "BLOG" },
+  { title: "YT DESCRIPTION", icon: Play, id: "YT_DESCRIPTION" },
+  { title: "Social Captions", icon: Film, id: "SOCIAL_CAPTION" }
 ]
 
-function GenerateContent() {
+function GenerateContent({onLogout}) {
   const [searchParams] = useSearchParams()
   const [type, setType] = useState(searchParams.get("type") || "BLOG")
+  const [topic, setTopic] = useState("")
+  const[keywords, setKeywords] = useState("")
+  const [instructions, setInstructions] = useState("")
+  const [loading, setLoading] = useState(false)
+  const handleGenerate = async (e) => {
+    e.preventDefault()
+    alert("Generating..")
+  }
 
   return (
     <div className='min-h-screen bg-background'>
@@ -35,30 +43,40 @@ function GenerateContent() {
 
         <Card>
           <CardContent>
-            <form className='space-y-5'>
+            <form className='space-y-5' onSubmit={handleGenerate}>
               <div className='space-y-2'>
                 <Label htmlFor='topic' className='text-sm font-medium'>
                   Topic
                 </Label>
-                <Input id='topic' placeholder='Enter your content' required />
+                <Input id='topic' placeholder='Enter your content' 
+                onChange={(e) =>setTopic(e.target.value)}
+                value={topic}
+                required />
               </div>
 
-              <div className='space-y-2'>
+               <div className='space-y-2'>
                 <Label htmlFor='keywords' className='text-sm font-medium'>
                   Keywords
                 </Label>
-                <Input id='keywords' placeholder='React, Javascript, Web Dev...'  />
+                <Input id='keywords'
+                onChange={(e) =>setKeywords(e.target.value)}
+                value={keywords}
+                placeholder='React, Javascript, Web Dev...'  />
               </div>
 
               <div className='space-y-2'>
                 <Label htmlFor='Instructions' className='text-sm font-medium'>
                   Instructions (optional)
                 </Label>
-                <Textarea id='instructions' placeholder='Tone, audience, length or other requirements'  rows={3} />
+                <Textarea id='instructions'
+                 onChange={(e) =>setInstructions(e.target.value)}
+                value={instructions}
+                placeholder='Tone, audience, length or other requirements'  rows={3} />
               </div>
 
-              <button className='w-full gap-2' type='submit'>
-                <Sparkle />
+              <button className='w-full gap-2' type='submit' disabled= {loading || !topic.trim()}>
+                <Sparkle size={16}/>
+                {loading ? "Generating" : "Generate Content"}
               </button>
 
 
