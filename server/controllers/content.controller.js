@@ -79,3 +79,45 @@ Important rules:
         return res.status(500).json({success: false, message: "failed to generate content, please try"})
     }
 }
+
+
+export const getMyContent = async (req, res ) => {
+    try {
+        const page = Math.max(1, (req.query.page || 1))
+        const limit = 5
+        const skip = (page-1)*limit
+
+        const contents = await prisma.generatedContent.findMany({
+            where:{
+                userId: req.userId
+            },
+            orderBy: {
+                createdAt:"desc"
+            },
+            skip,
+            take:limit
+        })
+
+        const totalContents = await prisma.generatedContent.count({
+            where: {
+                userId: req.userId
+            }
+        })
+
+        return res.status(200).json({
+            success:true,
+            contents,
+            currentPage: page,
+            totalPages: Math.coil(totalContents / limit),
+            totalContents,
+        })
+
+    } catch (error) {
+       console.log(error);
+       return res.status(500).json({
+        success: false,
+        message: "failed to fetch content"
+       })
+        
+    }
+} 

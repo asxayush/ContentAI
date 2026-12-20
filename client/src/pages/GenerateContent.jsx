@@ -1,9 +1,10 @@
+import api from '@/api'
 import { Card, CardContent } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import Navbar from '@/components/ui/Navbar'
 import { Textarea } from '@/components/ui/textarea'
 import { Button, Input } from '@base-ui/react'
-import { FileText, Film, Icon, Play, Sparkle } from 'lucide-react'
+import { Check, Copy, FileText, Film, Icon, Play, Sparkle } from 'lucide-react'
 import React, { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
@@ -20,9 +21,39 @@ function GenerateContent({onLogout}) {
   const[keywords, setKeywords] = useState("")
   const [instructions, setInstructions] = useState("")
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState("")
+  const [generatedContent, setGeneratedContent] = useState(null)
+  const [copied, setCopied] = useState(false)
+
   const handleGenerate = async (e) => {
     e.preventDefault()
-    alert("Generating..")
+    if(!topic.trim()) return
+    setLoading(true)
+    setError("")
+    setGeneratedContent(null)
+    try {
+      const result = await api.post("/api/content/generate", {topic: topic.trim(), 
+        type, 
+        keywords: keywords.trim(),
+        instructions: instructions.trim()})
+
+        setGeneratedContent(result.data.content)
+        setLoading(false)
+        
+    } catch (error) {
+      console.log(error);
+      setError(error.response?.data?.message || "content generate error")
+      setLoading(false)
+    }
+  }
+
+  const copyContent = async () => {
+    if(!generatedContent) return
+    await navigator.clipboard.writeText(generatedContent)
+    setCopied(true)
+
+    setTimeout(() => setCopied(false), 2000)
+    setCopied(false)
   }
 
   return (
@@ -74,16 +105,50 @@ function GenerateContent({onLogout}) {
                 placeholder='Tone, audience, length or other requirements'  rows={3} />
               </div>
 
-              <button className='w-full gap-2' type='submit' disabled= {loading || !topic.trim()}>
+              {error && (
+                <p className='text-sm text-destructive'>
+                  {error}
+                </p>
+              )
+                
+              }
+
+              <Button className='w-full gap-2' type='submit' disabled= {loading || !topic.trim()}>
                 <Sparkle size={16}/>
                 {loading ? "Generating" : "Generate Content"}
-              </button>
+              </Button>
 
 
 
             </form>
           </CardContent>
         </Card>
+
+
+
+        {generatedContent && (
+        
+          <Card>
+          <CardContent className='space-y-4 p-5 sm:p-6'>
+          <div className='flex items-center justify-between gap-3'>
+          <h1 className='font-semibold'>
+          Generated Content
+          </h1>
+          <Button onClick={copyContent} size='sm' variant='outline' className='gap-2'>
+            {copied ? <Check size={16} /> : <Copy size={16} />}
+            {copied? "copied" : "copy"}
+
+          </Button>
+          </div>
+
+
+          <div className='whitespace-pre-wrap breal-words text-sm leading-7'>
+            {generatedContent}
+          </div>
+          </CardContent>
+          </Card>
+
+        )}
       </main>
     </div>
 

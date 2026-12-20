@@ -1,7 +1,8 @@
 import { Card, CardContent } from '@/components/ui/card'
 import Navbar from '@/components/ui/Navbar'
-import { ArrowRight, FileText, Film, Play } from 'lucide-react'
-import React from 'react'
+import { Button } from '@base-ui/react'
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Copy, FileText, Film, Play } from 'lucide-react'
+import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 const tools = [
@@ -11,6 +12,50 @@ const tools = [
 ]
 
 function Dashboard({ onLogout }) {
+
+   const [contents, setContents] = useState([])
+   const [page, setPage] = useState(2)
+   const [totalPages, setTotalPages] = useState(0)
+   const [totalContents, setTotalContents] = useState(0)
+   const [loading, setLoading] = useState(true)
+   const [error, setError] = useState("")
+   const [copied, setCopied] = useState(null)
+  
+   useEffect(() => {
+    const fetchContent= async () => {
+      try {
+         setLoading(true)
+         setError("")
+         const result = await api.get("/api/conent/my-content")
+
+
+         setContents(result.data.contents)
+         setTotalContents(result.data.totalContents)
+         setTotalPages(result.data.totalPages)
+         setPage(result.data.currentPage)
+         setLoading(false)
+      } catch (error) {
+        console.log(error);
+        setError(error.response?.data?.message || "failed to load contents")
+        setLoading(false)
+      }
+    }
+
+    fetchContent
+   } ,[page])
+
+
+   const copyContent = async (item) => {
+    try {
+      await navigator.clipboard.writeText(item.content)
+      setCopied(item.id)
+      setTimeout(() => setCopied(null), 2000);
+    } catch (error) {
+      console.log(error);
+      
+    }
+   }
+
   return (
     <div className='min-h-screen bg-background'>
       <Navbar setUser={onLogout} />
@@ -30,6 +75,91 @@ function Dashboard({ onLogout }) {
             </Link>
           ))}
         </div>
+
+
+        <section className='space-y-4'>
+            <div className='flex items-center justify-between'>
+              <h1 className='text-xl font-semibold'>
+                <span className='text-sm text-gray-200'>
+                  {totalContents} contents
+                </span>
+              </h1>
+
+            </div>
+
+            {
+              loading ? (
+                <p className='py-8 text-center'>
+                  Loading Content...
+                </p>
+              )
+              : error ? (
+                <p className='py-8 text-center'>
+                  {error}
+                </p>
+              ) : contents.length ==0 ? (
+                <Card>
+                    <CardContent className='flex flex-col iems-center py-12'>
+                      <FileText className='mb-3 size-8'/>
+                        <span className='font-medium '>
+                          No content Generated
+                        </span>
+                      
+                    </CardContent>
+                </Card>
+              ): (
+                <>
+                  <div className='space-y-3'>
+                  {contents.map((item) => (
+                    <Card key={item.id}>
+                        <CardContent className='flex items-center justify-between gap-4 p-4'>
+                          <div className='min-w-0'>
+                          <h2 className='break-words font-medium'>
+                            {items.title}
+                          </h2>
+                          <p className='mt-1 text-xs text-gray-500'>
+                        {item.type}.{""} {new Date(item.createdAt).toLocaleDateString("en-In")}
+                          </p>
+                          </div>
+
+                          <Button size='sm' variant='outline' onClick={copyContent(item)}>
+                          {copied === item.id ? (<Check size={16} />) : (<Copy size={16} />)}
+                          <span className='ml-2'>
+                          {
+                            copied === item.id ? "copied" :"copy"
+                          }
+                          </span>
+                          </Button>
+
+                        </CardContent>
+                    </Card>
+                  ))}
+                  </div>
+
+                  {totalPages >1 && (
+                    <div className='flexx items-center justify-between border-t pt-4'>
+                        <p className='text-sm text-gray-500'>
+                          Page {page} of {totalPages}
+                        </p>
+                        <div className='flex gap-2'>
+                        < Button variant='outline'
+                        disabled = {page<=1 || loading}
+                        onClick={() =>((p)=>p-1)}>
+                      <ChevronLeft />
+                        </Button>
+                        <Button variant='outline
+                        disabled = {page>= totalPages loading}
+                        onClick={() =>((p)=>p+1)}>
+                        '>
+                        <ChevronRight />
+                        </Button>
+                        </div>
+                    </div>
+                  )}
+                 </>
+              )
+            }
+        </section>
       </main>
     </div>
   )
