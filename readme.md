@@ -26,7 +26,7 @@ An AI-powered content generation platform that helps creators generate engaging,
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone `https://github.com/asxayush/ContentAI`
 cd content-ai
 ```
 
