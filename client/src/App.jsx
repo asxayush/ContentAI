@@ -15,7 +15,7 @@ function AuthScreen() {
     <div className='flex min-h-screen items-center justify-center bg-muted/30 p-4'>
       <Card className='w-full max-w-md p-6 sm:p-8'>
         <CardHeader className='flex flex-col items-center text-center'>
-       <div className='mb-2 flex size-12 items-center justify-center rounded-xl bg-gray-800 text-white'>
+       <div className='mb-2 flex size-12 items-center justify-center rounded-xl bg-neutral-900 text-white'>
         <Sparkle className='size-6'/>
        </div>
        <CardTitle className='text-2xl'>
@@ -28,7 +28,7 @@ function AuthScreen() {
 
         <CardContent className='grid gap-3'>
           <Button onClick={() => navigate("/login")}
-            className='h-11 w-full bg-gray-800 text-white'>
+            className='h-11 w-full bg-neutral-900 text-white hover:bg-neutral-800'>
             Login
           </Button>
 
@@ -68,7 +68,7 @@ function App() {
   if(loading){
     return(
       <div className='flex min-h-screen items-center justify-center'>
-        <div className='size-8 animate-spin rounded-full border-2 border-muted border-t-blue-500'>
+        <div className='size-8 animate-spin rounded-full border-2 border-muted border-t-neutral-900'>
         
         </div>
       </div>

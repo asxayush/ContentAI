@@ -23,7 +23,7 @@ function Navbar({setUser}) {
             <div
             onClick={() => navigate("/dashboard")}
             className='flex shrink-0 cursor-pointer items-center gap-2'>
-            <div className='flex size-9 items-center justify-center rounded-lg text-white bg-gray-800'>
+            <div className='flex size-9 items-center justify-center rounded-lg bg-neutral-900 text-white'>
             <Sparkle className='size-5'/>
             </div>
             <span className='text-base font-bold tracking-tight sm:text-lg'>
@@ -33,7 +33,7 @@ function Navbar({setUser}) {
 
             <Button 
             onClick={handleLogout}
-            size='sm' className='flex items-center gap-1.5 px-2 sm:gap-2 sm:px-3 bg-gray-800 text-white' >
+            size='sm' className='flex items-center gap-1.5 px-2 sm:gap-2 sm:px-3 bg-neutral-900 text-white hover:bg-neutral-800' >
             <LogOut className='size-4 shrink-0' />
             <span className='hidden sm:inline'>Logout</span>
             </Button>

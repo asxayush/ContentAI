@@ -63,7 +63,7 @@ function Dashboard({ onLogout }) {
         <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
           {tools.map(({ title, icon: Icon, type }) => (
             <Link key={title} to={`/generate?type=${type}`}>
-              <Card className="group bg-gray-800 text-white hover:border-foreground/30">
+              <Card className="group bg-neutral-900 text-white hover:border-neutral-700">
                 <CardContent className="flex items-center gap-4 p-5">
                   <div className='flex size-11 items-center justify-center rounded-lg bg-muted text-black'>
                     <Icon size={21} />
@@ -80,7 +80,7 @@ function Dashboard({ onLogout }) {
         <section className='space-y-4'>
             <div className='flex items-center justify-between'>
               <h1 className='text-xl font-semibold'>
-                <span className='text-sm text-gray-200'>
+                <span className='text-sm text-neutral-500'>
                   {totalContents} contents
                 </span>
               </h1>
@@ -117,7 +117,7 @@ function Dashboard({ onLogout }) {
                           <h2 className='break-words font-medium'>
                             {items.title}
                           </h2>
-                          <p className='mt-1 text-xs text-gray-500'>
+                          <p className='mt-1 text-xs text-neutral-500'>
                         {item.type}.{""} {new Date(item.createdAt).toLocaleDateString("en-In")}
                           </p>
                           </div>
@@ -138,7 +138,7 @@ function Dashboard({ onLogout }) {
 
                   {totalPages >1 && (
                     <div className='flexx items-center justify-between border-t pt-4'>
-                        <p className='text-sm text-gray-500'>
+                        <p className='text-sm text-neutral-500'>
                           Page {page} of {totalPages}
                         </p>
                         <div className='flex gap-2'>

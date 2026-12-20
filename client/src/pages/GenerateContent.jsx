@@ -57,16 +57,16 @@ function GenerateContent({onLogout}) {
   }
 
   return (
-    <div className='min-h-screen bg-background'>
+    <div className='min-h-screen bg-neutral-100'>
       <Navbar setUser={onLogout} />
 
       <main className='mx-auto max-w-3xl space-y-6 p-4 py-8 sm:p-6'>
         <div className='flex flex-wrap gap-2'>
           {tools.map(({ title, id, icon: Icon }) => (
             <Button key={id} type='button' variant={type === id ? "default" : "outline"} onClick={() => setType(id)}
-              className='gap-2'
-            >
-              <Icon size={16} />
+              className='gap-2 border-neutral-300 bg-neutral-900 text-white hover:bg-neutral-800 p-3'>
+            
+              <Icon size={16}  className='flex'/>
               {title}
             </Button>
           ))}
@@ -76,32 +76,36 @@ function GenerateContent({onLogout}) {
           <CardContent>
             <form className='space-y-5' onSubmit={handleGenerate}>
               <div className='space-y-2'>
-                <Label htmlFor='topic' className='text-sm font-medium'>
+                <Label htmlFor='topic' className='text-sm font-medium flex items-center gap-1 bg-accent p-2 rounded-md'>
                   Topic
                 </Label>
-                <Input id='topic' placeholder='Enter your content' 
+                <Input id='topic' 
+                className='bg-white text-neutral-950 flex flex-1 items-center gap-2 rounded-md border border-neutral-300 px-4 py-3 text-sm placeholder:text-neutral-400 focus-visible:border-neutral-900 focus-visible:ring-neutral-900/10 sm:text-base'
+                placeholder='Enter your content' 
                 onChange={(e) =>setTopic(e.target.value)}
                 value={topic}
                 required />
               </div>
 
                <div className='space-y-2'>
-                <Label htmlFor='keywords' className='text-sm font-medium'>
+                <Label htmlFor='keywords' className='text-sm font-medium flex items-center gap-1 bg-accent p-2 rounded-md'>
                   Keywords
                 </Label>
                 <Input id='keywords'
                 onChange={(e) =>setKeywords(e.target.value)}
+                className='bg-white text-neutral-950 flex flex-1 items-center gap-2 rounded-md border border-neutral-300 px-4 py-3 text-sm placeholder:text-neutral-400 focus-visible:border-neutral-900 focus-visible:ring-neutral-900/10 sm:text-base'  
                 value={keywords}
                 placeholder='React, Javascript, Web Dev...'  />
               </div>
 
               <div className='space-y-2'>
-                <Label htmlFor='Instructions' className='text-sm font-medium'>
+                <Label htmlFor='Instructions' className='text-sm font-medium flex items-center gap-1 bg-accent p-2 rounded-md'>
                   Instructions (optional)
                 </Label>
                 <Textarea id='instructions'
                  onChange={(e) =>setInstructions(e.target.value)}
                 value={instructions}
+                className='bg-white text-neutral-950 flex flex-1 items-center gap-2 rounded-md border border-neutral-300 px-4 py-3 text-sm placeholder:text-neutral-400 focus-visible:border-neutral-900 focus-visible:ring-neutral-900/10 sm:text-base'
                 placeholder='Tone, audience, length or other requirements'  rows={3} />
               </div>
 
@@ -113,7 +117,7 @@ function GenerateContent({onLogout}) {
                 
               }
 
-              <Button className='w-full gap-2' type='submit' disabled= {loading || !topic.trim()}>
+              <Button className='w-full gap-2 bg-neutral-900 text-white hover:bg-neutral-800 flex items-center justify-center p-3' type='submit' disabled= {loading || !topic.trim()}>
                 <Sparkle size={16}/>
                 {loading ? "Generating" : "Generate Content"}
               </Button>
@@ -142,7 +146,7 @@ function GenerateContent({onLogout}) {
           </div>
 
 
-          <div className='whitespace-pre-wrap breal-words text-sm leading-7'>
+          <div className='whitespace-pre-wrap break-words text-sm leading-7 bg-neutral-100 p-4 rounded-md text-neutral-800'>
             {generatedContent}
           </div>
           </CardContent>
