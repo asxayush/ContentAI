@@ -33,8 +33,8 @@ function Register({onLogin}) {
   }
 
   return (
-    <div className='flex min-h-dvh items-center justify-center bg-neutral-100 p-4 text-neutral-950 sm:p-6'>
-      <Card className='w-full max-w-md gap-0 overflow-hidden rounded-2xl border border-neutral-200 bg-white py-0 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.18)] sm:rounded-3xl'>
+    <div className='flex min-h-dvh items-center justify-center bg-cyan-700 p-4 text-cyan-700 sm:p-6'>
+      <Card className='w-full max-w-md gap-0 overflow-hidden rounded-2xl border border-neutral-200 bg-cyan-600 py-0 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.18)] sm:rounded-3xl'>
         <CardHeader className='p-6 pb-5 sm:p-8 sm:pb-6'>
           <div className='flex items-start justify-between gap-3'>
             <div className='min-w-0'>

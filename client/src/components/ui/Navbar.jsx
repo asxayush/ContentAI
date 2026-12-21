@@ -18,7 +18,7 @@ function Navbar({setUser}) {
     }
   }
   return (
-    <header className='sticky top-0 z-50 w-full border-b bg-background'>
+    <header className='sticky top-0 z-50 w-full border-b bg-cyan-700/90 backdrop-blur-sm'>
         <nav className='mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-4'>
             <div
             onClick={() => navigate("/dashboard")}

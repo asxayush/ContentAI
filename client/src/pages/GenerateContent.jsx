@@ -10,7 +10,7 @@ import { useSearchParams } from 'react-router-dom'
 
 const tools = [
   { title: "Blog Generator", icon: FileText, id: "BLOG" },
-  { title: "YT DESCRIPTION", icon: Play, id: "YT_DESCRIPTION" },
+  { title: "YT DESCRIPTION", icon: Play, id: "YOUTUBE_DESCRIPTION" },
   { title: "Social Captions", icon: Film, id: "SOCIAL_CAPTION" }
 ]
 
@@ -57,7 +57,7 @@ function GenerateContent({onLogout}) {
   }
 
   return (
-    <div className='min-h-screen bg-neutral-100'>
+    <div className='min-h-screen bg-cyan-100'>
       <Navbar setUser={onLogout} />
 
       <main className='mx-auto max-w-3xl space-y-6 p-4 py-8 sm:p-6'>

@@ -33,16 +33,16 @@ function Login({onLogin}) {
   }
 
   return (
-    <div className='flex min-h-dvh items-center justify-center bg-neutral-100 p-4 text-neutral-950 sm:p-6'>
-      <Card className='w-full max-w-md gap-0 overflow-hidden rounded-2xl border border-neutral-200 bg-white py-0 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.18)] sm:rounded-3xl'>
+    <div className='flex min-h-dvh items-center justify-center bg-cyan-900 p-4 text-neutral-950 sm:p-6'>
+      <Card className='w-full max-w-md gap-0 overflow-hidden rounded-2xl border border-neutral-200 bg-white py-0 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.18)] sm:rounded-3xl bg-cyan-700'>
         <CardHeader className='p-6 pb-5 sm:p-8 sm:pb-6'>
           <div className='flex items-start justify-between gap-3'>
             <div className='min-w-0'>
               <CardTitle className='text-2xl font-semibold text-neutral-950 sm:text-3xl'>
-                Create New account
+                Login to your account
               </CardTitle>
 
-              <CardDescription className='mt-2 max-w-sm text-sm leading-6 text-neutral-600 sm:text-base sm:leading-7'>
+              <CardDescription className='mt-2 max-w-sm text-sm leading-6 text-neutral-600 sm:text-base sm:leading-7 text-2xl text-amber-50'>
                 Enter your name, email and password below to create account.
               </CardDescription>
             </div>
@@ -81,7 +81,7 @@ function Login({onLogin}) {
                 onChange = {(e) => setEmail(e.target.value)}
                 value={email}
                 required
-                className='h-12 rounded-lg border border-neutral-300 bg-white px-4 text-sm text-neutral-950 placeholder:text-neutral-400 transition-colors focus-visible:border-neutral-900 focus-visible:ring-neutral-900/10 sm:h-14 sm:text-base'
+                className='h-12 rounded-lg border border-neutral-300 bg-blue-200 px-4 text-sm text-neutral-950 placeholder:text-neutral-400 transition-colors focus-visible:border-neutral-900 focus-visible:ring-neutral-900/10 sm:h-14 sm:text-base'
               />
             </div>
 
@@ -96,7 +96,7 @@ function Login({onLogin}) {
                 onChange = {(e) => setPassword(e.target.value)}
                 value={password}
                 required
-                className='h-12 rounded-lg border border-neutral-300 bg-white px-4 text-sm text-neutral-950 placeholder:text-neutral-400 transition-colors focus-visible:border-neutral-900 focus-visible:ring-neutral-900/10 sm:h-14 sm:text-base'
+                className='h-12 rounded-lg border border-neutral-300 bg-blue-200 px-4 text-sm text-neutral-950 placeholder:text-neutral-400 transition-colors focus-visible:border-neutral-900 focus-visible:ring-neutral-900/10 sm:h-14 sm:text-base'
               />
             </div>
 

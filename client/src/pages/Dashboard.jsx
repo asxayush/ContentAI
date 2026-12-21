@@ -1,20 +1,21 @@
+import api from '@/api'
 import { Card, CardContent } from '@/components/ui/card'
 import Navbar from '@/components/ui/Navbar'
 import { Button } from '@base-ui/react'
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Copy, FileText, Film, Play } from 'lucide-react'
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 const tools = [
   { title: "Blog Generator", icon: FileText, type: "BLOG" },
-  { title: "YT DESCRIPTION", icon: Play, type: "YT_DESCRIPTION" },
+  { title: "YT DESCRIPTION", icon: Play, type: "YOUTUBE_DESCRIPTION" },
   { title: "Social Captions", icon: Film, type: "SOCIAL_CAPTION" }
 ]
 
 function Dashboard({ onLogout }) {
 
    const [contents, setContents] = useState([])
-   const [page, setPage] = useState(2)
+   const [page, setPage] = useState(1)
    const [totalPages, setTotalPages] = useState(0)
    const [totalContents, setTotalContents] = useState(0)
    const [loading, setLoading] = useState(true)
@@ -22,27 +23,39 @@ function Dashboard({ onLogout }) {
    const [copied, setCopied] = useState(null)
   
    useEffect(() => {
-    const fetchContent= async () => {
+    let cancelled = false
+
+    const fetchContent = async () => {
       try {
          setLoading(true)
          setError("")
-         const result = await api.get("/api/conent/my-content")
+         const result = await api.get("/api/content/my-content", {
+           params: { page },
+         })
 
-
-         setContents(result.data.contents)
-         setTotalContents(result.data.totalContents)
-         setTotalPages(result.data.totalPages)
-         setPage(result.data.currentPage)
-         setLoading(false)
+         if (!cancelled) {
+           setContents(result.data.contents)
+           setTotalContents(result.data.totalContents)
+           setTotalPages(result.data.totalPages)
+         }
       } catch (error) {
         console.log(error);
-        setError(error.response?.data?.message || "failed to load contents")
-        setLoading(false)
+        if (!cancelled) {
+          setError(error.response?.data?.message || "failed to load contents")
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false)
+        }
       }
     }
 
-    fetchContent
-   } ,[page])
+    fetchContent()
+
+    return () => {
+      cancelled = true
+    }
+   }, [page])
 
 
    const copyContent = async (item) => {
@@ -57,7 +70,7 @@ function Dashboard({ onLogout }) {
    }
 
   return (
-    <div className='min-h-screen bg-background'>
+    <div className='min-h-screen bg-cyan-100'>
       <Navbar setUser={onLogout} />
       <main className='mx-auto w-full max-w-6xl space-y-8 p-4 sm:p-6 lg:p-8'>
         <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
@@ -90,7 +103,7 @@ function Dashboard({ onLogout }) {
             {
               loading ? (
                 <p className='py-8 text-center'>
-                  Loading Content...
+                  Loading Content......
                 </p>
               )
               : error ? (
@@ -115,14 +128,14 @@ function Dashboard({ onLogout }) {
                         <CardContent className='flex items-center justify-between gap-4 p-4'>
                           <div className='min-w-0'>
                           <h2 className='break-words font-medium'>
-                            {items.title}
+                            {item.title}
                           </h2>
                           <p className='mt-1 text-xs text-neutral-500'>
                         {item.type}.{""} {new Date(item.createdAt).toLocaleDateString("en-In")}
                           </p>
                           </div>
 
-                          <Button size='sm' variant='outline' onClick={copyContent(item)}>
+                          <Button size='sm' variant='outline' onClick={() => copyContent(item)}>
                           {copied === item.id ? (<Check size={16} />) : (<Copy size={16} />)}
                           <span className='ml-2'>
                           {
@@ -137,21 +150,24 @@ function Dashboard({ onLogout }) {
                   </div>
 
                   {totalPages >1 && (
-                    <div className='flexx items-center justify-between border-t pt-4'>
+                    <div className='flex items-center justify-between border-t pt-4'>
                         <p className='text-sm text-neutral-500'>
                           Page {page} of {totalPages}
                         </p>
                         <div className='flex gap-2'>
-                        < Button variant='outline'
-                        disabled = {page<=1 || loading}
-                        onClick={() =>((p)=>p-1)}>
-                      <ChevronLeft />
+                        <Button
+                          variant='outline'
+                          disabled={page <= 1 || loading}
+                          onClick={() => setPage((currentPage) => currentPage - 1)}
+                        >
+                          <ChevronLeft />
                         </Button>
-                        <Button variant='outline
-                        disabled = {page>= totalPages loading}
-                        onClick={() =>((p)=>p+1)}>
-                        '>
-                        <ChevronRight />
+                        <Button
+                          variant='outline'
+                          disabled={page >= totalPages || loading}
+                          onClick={() => setPage((currentPage) => currentPage + 1)}
+                        >
+                          <ChevronRight />
                         </Button>
                         </div>
                     </div>

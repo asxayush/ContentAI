@@ -5,6 +5,6 @@ import { generateContent, getMyContent } from '../controllers/content.controller
 const contentRouter = express.Router()
 
 contentRouter.post("/generate", isAuth, generateContent)
-contentRouter.get("/my-current", isAuth, getMyContent)
+contentRouter.get("/my-content", isAuth, getMyContent)
 
 export default contentRouter

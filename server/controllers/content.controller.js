@@ -3,7 +3,7 @@ import { prisma } from "../lib/db.js";
 
 
 const llm = new ChatGoogleGenerativeAI({
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash-lite",
     temperature: 0,
     maxRetries: 2,
 });
@@ -20,7 +20,7 @@ const contentPrompts = {
 export const generateContent = async (req, res) => {
     try {
         const { topic, type, keywords = '', instructions = '' } = req.body
-        if (!contentPrompts.type || !topic.trim()) {
+        if (!contentPrompts[type] || !topic.trim()) {
             return res.status(400).json({ success: "false", message: "valid content type and topic is required" })
         }
 
@@ -108,7 +108,7 @@ export const getMyContent = async (req, res ) => {
             success:true,
             contents,
             currentPage: page,
-            totalPages: Math.coil(totalContents / limit),
+            totalPages: Math.ceil(totalContents / limit),
             totalContents,
         })
 

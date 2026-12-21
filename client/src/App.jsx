@@ -12,8 +12,8 @@ import GenerateContent from './pages/GenerateContent'
 function AuthScreen() {
   const navigate = useNavigate()
   return (
-    <div className='flex min-h-screen items-center justify-center bg-muted/30 p-4'>
-      <Card className='w-full max-w-md p-6 sm:p-8'>
+    <div className='flex min-h-screen items-center justify-center  p-4 bg-cyan-900'>
+      <Card className='w-full max-w-md p-6 sm:p-8 bg-cyan-700'>
         <CardHeader className='flex flex-col items-center text-center'>
        <div className='mb-2 flex size-12 items-center justify-center rounded-xl bg-neutral-900 text-white'>
         <Sparkle className='size-6'/>
@@ -21,7 +21,7 @@ function AuthScreen() {
        <CardTitle className='text-2xl'>
         Welcome to ContentAI
        </CardTitle>
-       <CardDescription>
+       <CardDescription className='text-center text-sm text-muted-foreground text-amber-50'>
         Sign in or create an account to start generating content.
        </CardDescription>
         </CardHeader>
@@ -34,7 +34,7 @@ function AuthScreen() {
 
           <Button onClick={() => navigate("/register")}
           variant='outline'
-            className='h-11 w-full'>
+            className='h-11 w-full border-neutral-900 text-white hover:bg-neutral-800'>
             Create Account
           </Button>
         </CardContent>
